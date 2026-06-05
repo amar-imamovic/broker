@@ -1,0 +1,17 @@
+user root;
+worker_processes auto;
+pid /run/nginx.pid;
+include /etc/nginx/modules-enabled/*.conf;
+events{
+        worker_connections 768;
+}
+
+http{
+        server{
+                listen 1337;
+                server_name localhost;
+                root /;
+                dav_methods PUT;
+                autoindex on;
+        }
+}
